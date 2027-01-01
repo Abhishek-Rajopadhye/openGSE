@@ -42,12 +42,12 @@ A step is finished only when its tests pass and `cargo clippy` has no warnings y
 ---
 
 ## Step 0: Get ready
-- [ ] Install Rust using the official instructions at [rustup.rs](https://rustup.rs).
+- [x] Install Rust using the official instructions at [rustup.rs](https://rustup.rs).
 - [ ] Install an editor with the `rust-analyzer` extension.
-- [ ] Confirm that `rustc --version` and `cargo --version` both work in a new terminal.
-- [ ] In the project folder, run `cargo init --name opengse --vcs none`. This creates the project without setting up Git.
-- [ ] Run `cargo run` and see the greeting.
-- [ ] In `Cargo.toml`, set the license to `GPL-3.0-or-later`.
+- [x] Confirm that `rustc --version` and `cargo --version` both work in a new terminal.
+- [x] In the project folder, run `cargo init --name opengse --vcs none`. This creates the project without setting up Git.
+- [x] Run `cargo run` and see the greeting.
+- [x] In `Cargo.toml`, set the license to `GPL-3.0-or-later`.
 
 **Read:** chapters 1–3.
 
@@ -69,11 +69,11 @@ A step is finished only when its tests pass and `cargo clippy` has no warnings y
 
 ### 1.1 Money
 Create `Money` with checked addition and subtraction. Use two test currencies, francs and pounds.
-- [ ] 250 + 50 francs gives 300 francs.
-- [ ] 100 − 250 francs gives −150 francs. `Money` can be negative because it also describes changes, such as a monthly loss. A treasury cannot; that rule comes in step 3.
-- [ ] 100 francs + 100 pounds gives a "different currencies" error, not 200 of anything.
-- [ ] The largest possible amount + 1 of the same currency gives a "too large" error, different from the currency error.
-- [ ] `Money` and `Rate` cannot be added together by accident. The compiler should refuse.
+- [x] 250 + 50 francs gives 300 francs.
+- [x] 100 − 250 francs gives −150 francs. `Money` can be negative because it also describes changes, such as a monthly loss. A treasury cannot; that rule comes in step 3.
+- [x] 100 francs + 100 pounds gives a "different currencies" error, not 200 of anything.
+- [x] The largest possible amount + 1 of the same currency gives an "out of range" error, different from the currency error.
+- [x] `Money` and `Rate` cannot be added together by accident. The compiler should refuse.
 
 ### 1.2 Rates
 Apply a rate to money.
@@ -86,17 +86,17 @@ Apply a rate to money.
 | largest `i64` | 100% | largest `i64` | 0 |
 | largest `i64` | 200% | error | — |
 
-- [ ] Every row passes, and the result keeps the original currency.
+- [x] Every row passes, and the result keeps the original currency.
 
 ### 1.3 Carry the leftovers
 Make a small accumulator that saves leftovers until they form a whole unit.
-- [ ] A fixed group of 100 people growing 0.1% a month gains nobody for nine months and one person in the tenth.
+- [x] A fixed group of 100 people growing 0.1% a month gains nobody for nine months and one person in the tenth.
 
 ### 1.4 Split money fairly
 Split an amount using whole-number weights without losing a coin. Leftover coins go to the shares with the largest remainder. Ties go to the earlier share.
-- [ ] 100 split equally among three gives 34, 33 and 33.
-- [ ] The parts always add up to the original amount and keep its currency.
-- [ ] An empty list, or weights totaling zero, gives an error.
+- [x] 100 split equally among three gives 34, 33 and 33.
+- [x] The parts always add up to the original amount and keep its currency.
+- [x] An empty list, or weights totaling zero, gives an error.
 
 <details><summary>Hint 1: preventing mix-ups</summary>
 For <code>Rate</code> and <code>CurrencyId</code>, look up the "newtype pattern": a struct wrapped around one value. <code>Money</code> needs two named fields. For its two different failures, consider an enum.
@@ -425,4 +425,5 @@ Add a line after each step.
 
 | Step | Finished | Hardest idea | What changed in the design |
 |---|---|---|---|
+| 1 | Code checks passed 2027-01-01. Finish-line question still to answer. | *You fill this in* | People and money use separate accumulators. Money has no `+` or `-` operators, only checked methods. |
 | | | | |
