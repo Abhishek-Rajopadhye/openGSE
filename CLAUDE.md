@@ -37,6 +37,8 @@ Claude may edit documentation and project settings such as `.gitignore` when ask
 | `docs/stage_a_learning_plan.md` | Current tasks, checks and hints |
 | `LICENSING.md` | Licenses, creator permission and mod guidance |
 | `AI_USAGE.md` | Public statement of how AI is used |
+| `CONTRIBUTING.md` | What outside contributors may send, and the rules |
+| `docs/documentation_guidelines.md` | Follow this when writing documentation |
 
 Before guiding a task, read its step in the learning plan and the maintainer's current code. If a design decision changes, update both the blueprint and the learning plan.
 

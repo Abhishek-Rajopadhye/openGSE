@@ -19,7 +19,10 @@ OpenGSE uses AI as a teacher, design partner and reviewer. **The project's code 
 | Code documentation | Drafts the wording of some documentation comments | Check the wording and add it to the code |
 | Review and debugging | Reviews code, runs tests and explains the causes of bugs | Write the fixes |
 
-The AI tool used so far is Claude, made by Anthropic. The revised [design blueprint (v2)](docs/grand_strategy_engine_blueprint_v2.md) and this disclosure were drafted by Claude from the maintainer's decisions.
+The AI tool used so far is Claude, made by Anthropic. The revised [design blueprint (v2)](docs/grand_strategy_engine_blueprint_v2.md), the learning plan, the community and licensing guides, and this disclosure were drafted by Claude from the maintainer's decisions.
+
+## Contributors
+Contributors follow the same rule: AI may help them learn, research, review and improve wording, but people write the code, tests and game data. AI help must be disclosed. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What to keep in mind
 AI can be wrong, including about history, licensing and code. Its suggestions are not treated as a source of historical fact. Responsibility for the project rests with its maintainer, not with the AI.

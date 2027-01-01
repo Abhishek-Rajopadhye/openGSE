@@ -394,7 +394,7 @@ The detailed tasks are in [stage_a_learning_plan.md](stage_a_learning_plan.md).
 - Keep player-facing text in language files, not in rules.
 
 **Before accepting outside contributions**
-- Write contribution and review rules.
+- **[Decided]** Code opens after Stage A. Other contributions are welcome now, under [CONTRIBUTING.md](../CONTRIBUTING.md).
 - Use no assets, text or data copied from other games or their mods.
 
 **Before public release**
