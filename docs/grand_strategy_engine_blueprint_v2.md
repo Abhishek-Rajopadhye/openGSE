@@ -237,13 +237,16 @@ The built-in globe/flat toggle is gone. A map has three parts:
 
 | Part | Contains | Changes the simulation? |
 |---|---|---|
-| **Topology** | Locations, connections, travel costs, layers | Yes |
+| **Topology** | Named maps, locations, connections, travel costs | Yes |
 | **Layout** | ID texture, positions or 3D anchors | No |
 | **Renderer** | Visuals, camera, clicking, map modes | No |
 
 Rules:
 - Distances and travel costs live in topology, never in the layout.
 - Topology can be loaded, generated or changed during play.
+- **[Decided]** One world can hold several named maps, such as Earth, Mars or an underground realm. Each location belongs to one map, and its ID is unique across the whole world.
+- Links can join different maps, so routes, trade, supply and news can cross them through the same system. Maps with no links between them are separate.
+- The base game uses one map. Several maps exist mainly for mods.
 - A renderer receives location data and map modes. It reports clicks and supplies positions for units, borders and labels.
 - Players can use different renderers with the same save.
 

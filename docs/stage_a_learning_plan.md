@@ -120,6 +120,8 @@ Ordinary division rounds toward zero. Look at the integer methods whose names co
 
 ### Decisions
 - Refer to a location by a small `LocationId`, not by holding a reference to it.
+- One `World` holds every location. Each location belongs to a named map, such as Earth or Mars.
+- Location IDs are unique across the whole world, not just within one map.
 - Links work both ways and have a travel time in whole days, at least 1.
 - Equal routes are settled by the lower location ID, so the answer never varies.
 
@@ -135,17 +137,24 @@ Build this test map. Travel times are test values, not historical claims.
 | Brussels–Amsterdam | 7 |
 
 Also add Dover with no links.
-- [ ] You can list a location's neighbors in the same order every time.
-- [ ] A link to a missing location gives an error.
-- [ ] A travel time of zero gives an error.
+- [x] You can list a location's neighbors in the same order every time.
+- [x] A link to a missing location gives an error.
+- [x] A travel time of zero gives an error.
 
 ### 2.2 Find a route
 Return the locations and total days, or no route.
-- [ ] Paris to Amsterdam takes 18 days through Lille and Brussels.
-- [ ] With Paris–Lille closed, it takes 23 days through Rouen.
-- [ ] Paris to Paris takes 0 days.
-- [ ] Paris to Dover has no route.
-- [ ] Two equal routes always give the same choice.
+- [x] Paris to Amsterdam takes 18 days through Lille and Brussels.
+- [x] With Paris–Lille closed, it takes 23 days through Rouen.
+- [x] Paris to Paris takes 0 days.
+- [x] Paris to Dover has no route.
+- [x] Two equal routes always give the same choice.
+
+### 2.3 Named maps
+Give every location a map. A link may join locations on different maps, which is how portals and space travel work. The base game uses one map.
+- [x] Every location knows which map it belongs to.
+- [x] Adding a location to a missing map gives an error.
+- [x] A route can cross several maps.
+- [x] A copied world keeps the same IDs, and changing the copy leaves the original alone.
 
 <details><summary>Hint 1: the borrow checker complains</summary>
 Store IDs in your route data and look locations up when needed. IDs can be copied; long-lived references are harder to manage.
@@ -245,6 +254,10 @@ Move existing code without changing what it does.
 Each mod has a `mod.toml` with an ID, version and list of mods it needs. Define the five goods: grain, coal, iron, cloth and arms. Give each a permanent key, such as `base:grain`, a base price and a weight.
 
 Also define the French franc and British pound, with permanent keys such as `base:french_franc`, a name, a symbol and a fixed exchange value in millionths of a shared reference. Record a source for historical values.
+
+Move the step 2 test map into data files too. Give maps and locations permanent keys, such as `base:earth` and `base:paris`.
+- [ ] The maps, locations and links load, and the step 2 routes still match.
+- [ ] A location naming a missing map, or a link naming a missing location, reports the file and key.
 - [ ] All five goods and both currencies load.
 - [ ] An exchange value of zero or less is rejected.
 - [ ] A misspelled field reports the file and field name.
@@ -425,5 +438,6 @@ Add a line after each step.
 
 | Step | Finished | Hardest idea | What changed in the design |
 |---|---|---|---|
-| 1 | Code checks passed 2027-01-01. Finish-line question still to answer. | *You fill this in* | People and money use separate accumulators. Money has no `+` or `-` operators, only checked methods. |
+| 1 | 2027-01-01 |Becuase Money needs currencies. And two different currencies cannot have arithmatic done directly. Thats why its not just an i64. i64 makes the math exact, while Money gives the number meaning i.e. You can't mix Money with population etc. | People and money use separate accumulators. Money has no `+` or `-` operators, only checked methods. |
+| 2 | 2027-01-01, documentation comments still to add | *You fill this in* | One world can hold several named maps. Ties between routes are settled backward from the destination. |
 | | | | |
